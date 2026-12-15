@@ -375,11 +375,12 @@ func (s *Service) checkReadiness() (*metaservice.ReadinessStatus, error) {
 // TODO: add documentation
 func aboutFrost() *metaservice.About {
 	return &metaservice.About{
-		Name:           "Frost REST service",
-		Description:    "The purpose of this service is to deliver MET Norway observation data.",
-		Responsible:    "Frost Product Team <hello@met.no>",
-		Documentation:  &url.URL{Path: "/"},
-		TermsOfService: &url.URL{Path: "/docs/termsofservice"},
+		Name: "Frost REST service",
+		Description: common.NormalizeWhitespace(
+			`Stripped down demo version of the full production code deployed at MET
+			Norway.`),
+		Responsible:   "Frost Product Team <hello@met.no>",
+		Documentation: &url.URL{Path: "/"},
 	}
 }
 
