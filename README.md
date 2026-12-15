@@ -1,4 +1,4 @@
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23743801.svg)](https://doi.org/10.5281/zenodo.23743801)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25258513.svg)](https://doi.org/10.5281/zenodo.25258513)
 
 # Test the service
 
