@@ -98,10 +98,10 @@ get-sst-observation:
 # Usage: just get-operational-data <YOUR_CLIENT_ID>
 get-operational-data client_id:
     @python3 -c '\
-    import urllib.request, base64, sys; \
+    import urllib.request, base64, json, sys; \
     client_id = sys.argv[1]; \
-    url = "https://frost-rc.met.no"; \
+    url = "https://frost-rc.met.no/api/v1/obs/base?stationids=18700&typeids=506&elementids=air_temperature&time=latest&latestlimit=2&inchdrextra=false&incobs=true"; \
     req = urllib.request.Request(url); \
     auth = base64.b64encode(f"{client_id}:".encode()).decode(); \
     req.add_header("Authorization", f"Basic {auth}"); \
-    print(urllib.request.urlopen(req).read().decode())' {{client_id}}
+    print(json.dumps(json.load(urllib.request.urlopen(req)), indent=2))' "$1"

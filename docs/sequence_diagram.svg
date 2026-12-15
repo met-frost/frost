@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="3200" height="1990" viewBox="0 0 3200 1990" role="img" aria-labelledby="title description">
+  <title id="title">Sequence diagram: time-series management, observation ingest, and retrieval</title>
+  <desc id="description">A sequence diagram with seven participants showing the requests, checks, storage operations, and responses for time-series management, observation ingest, and observation retrieval.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth">
+      <path d="M 0 0 L 12 6 L 0 12 z" fill="#666"/>
+    </marker>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; fill: #222; }
+      .actor { fill: #e7e8ff; stroke: #706cff; stroke-width: 2; }
+      .actor-label { font-size: 44px; text-anchor: middle; }
+      .lifeline { stroke: #8a88ff; stroke-width: 2; }
+      .band { stroke: #aaa; stroke-width: 1.5; }
+      .band-label { font-size: 42px; text-anchor: start; font-weight: 600; stroke: #e9eef2; stroke-width: 10px; stroke-linejoin: round; paint-order: stroke; }
+      .message { stroke: #666; stroke-width: 3; fill: none; marker-end: url(#arrow); }
+      .reply { stroke-dasharray: 10 8; }
+      .message-label { font-size: 44px; text-anchor: middle; stroke: #fff; stroke-width: 10px; stroke-linejoin: round; paint-order: stroke; }
+      .number { fill: #53606d; }
+      .number-label { fill: white; font-size: 34px; text-anchor: middle; dominant-baseline: central; }
+    </style>
+  </defs>
+
+  <rect width="3200" height="1990" fill="#fff"/>
+
+  <g aria-label="Participants">
+    <rect class="actor" x="30" y="24" width="320" height="100" rx="4"/>
+    <text class="actor-label" x="190" y="83">API Client</text>
+    <rect class="actor" x="500" y="24" width="320" height="100" rx="4"/>
+    <text class="actor-label" x="660" y="55"><tspan x="660">Frost External</tspan><tspan x="660" dy="45">Router</tspan></text>
+    <rect class="actor" x="970" y="24" width="320" height="100" rx="4"/>
+    <text class="actor-label" x="1130" y="55"><tspan x="1130">Obs Route</tspan><tspan x="1130" dy="45">Handlers</tspan></text>
+    <rect class="actor" x="1440" y="24" width="320" height="100" rx="4"/>
+    <text class="actor-label" x="1600" y="55"><tspan x="1600">TimeSeries</tspan><tspan x="1600" dy="45">Implementation</tspan></text>
+    <rect class="actor" x="1910" y="24" width="320" height="100" rx="4"/>
+    <text class="actor-label" x="2070" y="55"><tspan x="2070">Restriction</tspan><tspan x="2070" dy="45">Layer</tspan></text>
+    <rect class="actor" x="2380" y="24" width="320" height="100" rx="4"/>
+    <text class="actor-label" x="2540" y="83">TS Registry</text>
+    <rect class="actor" x="2850" y="24" width="320" height="100" rx="4"/>
+    <text class="actor-label" x="3010" y="55"><tspan x="3010">Storage</tspan><tspan x="3010" dy="45">Backend</tspan></text>
+  </g>
+
+  <g aria-label="Section backgrounds">
+    <rect class="band" x="24" y="150" width="3152" height="500" fill="#fffaf0"/>
+    <rect x="24" y="150" width="3152" height="50" fill="#e9eef2" stroke="#aaa" stroke-width="1.5"/>
+    <rect class="band" x="24" y="670" width="3152" height="560" fill="#fff5f5"/>
+    <rect x="24" y="670" width="3152" height="50" fill="#e9eef2" stroke="#aaa" stroke-width="1.5"/>
+    <rect class="band" x="24" y="1250" width="3152" height="600" fill="#f5fff5"/>
+    <rect x="24" y="1250" width="3152" height="50" fill="#e9eef2" stroke="#aaa" stroke-width="1.5"/>
+  </g>
+
+  <g aria-label="Continuous lifelines">
+    <path class="lifeline" d="M190 124 V1870 M660 124 V1870 M1130 124 V1870 M1600 124 V1870 M2070 124 V1870 M2540 124 V1870 M3010 124 V1870"/>
+  </g>
+
+  <g aria-label="Time series management">
+    <text class="band-label" x="710" y="185">Time series management</text>
+
+    <circle class="number" cx="190" cy="236" r="27"/><text class="number-label" x="190" y="236">1</text>
+    <text class="message-label" x="565" y="230">POST /obs/{tstype}/ts/{operation}</text>
+    <path class="message" d="M210 246 H640"/>
+    <circle class="number" cx="660" cy="298" r="27"/><text class="number-label" x="660" y="298">2</text>
+    <text class="message-label" x="955" y="292">Handle time-series action</text>
+    <path class="message" d="M680 308 H1110"/>
+    <circle class="number" cx="1130" cy="360" r="27"/><text class="number-label" x="1130" y="360">3</text>
+    <text class="message-label" x="1600" y="354">Check write authorization</text>
+    <path class="message" d="M1150 370 H2050"/>
+    <circle class="number" cx="1130" cy="422" r="27"/><text class="number-label" x="1130" y="422">4</text>
+    <text class="message-label" x="2070" y="416">{Add|Update|Delete} time series headers</text>
+    <path class="message" d="M1150 432 H2990"/>
+    <circle class="number" cx="1130" cy="484" r="27"/><text class="number-label" x="1130" y="484">5</text>
+    <text class="message-label" x="1835" y="478">{Add|Update|Delete} time series headers</text>
+    <path class="message" d="M1150 494 H2520"/>
+    <circle class="number" cx="1130" cy="576" r="27"/><text class="number-label" x="1130" y="576">6</text>
+    <text class="message-label" x="660" y="570">200 JSON { rejected, accepted, applied }</text>
+    <path class="message reply" d="M1110 586 H210"/>
+  </g>
+
+  <g aria-label="Ingest observations">
+    <text class="band-label" x="710" y="705">Ingest observations</text>
+
+    <circle class="number" cx="190" cy="756" r="27"/><text class="number-label" x="190" y="756">7</text>
+    <text class="message-label" x="510" y="750">POST /obs/{tstype}/put</text>
+    <path class="message" d="M210 766 H640"/>
+    <circle class="number" cx="660" cy="818" r="27"/><text class="number-label" x="660" y="818">8</text>
+    <text class="message-label" x="895" y="812">HandlePut</text>
+    <path class="message" d="M680 828 H1110"/>
+    <circle class="number" cx="1130" cy="880" r="27"/><text class="number-label" x="1130" y="880">9</text>
+    <text class="message-label" x="1600" y="874">Check write authorization</text>
+    <path class="message" d="M1150 890 H2050"/>
+    <circle class="number" cx="1130" cy="942" r="27"/><text class="number-label" x="1130" y="942">10</text>
+    <text class="message-label" x="1835" y="936">Verify that time series headers exist</text>
+    <path class="message" d="M1150 952 H2520"/>
+    <circle class="number" cx="1130" cy="1004" r="27"/><text class="number-label" x="1130" y="1004">11</text>
+    <text class="message-label" x="1365" y="998">Run ingest hook</text>
+    <path class="message" d="M1150 1014 H1580"/>
+    <circle class="number" cx="1130" cy="1066" r="27"/><text class="number-label" x="1130" y="1066">12</text>
+    <text class="message-label" x="2070" y="1060">Write observations</text>
+    <path class="message" d="M1150 1076 H2990"/>
+    <circle class="number" cx="3010" cy="1128" r="27"/><text class="number-label" x="3010" y="1128">13</text>
+    <text class="message-label" x="2070" y="1122">inserted/updated/deleted counters</text>
+    <path class="message reply" d="M2990 1138 H1150"/>
+    <circle class="number" cx="1130" cy="1182" r="27"/><text class="number-label" x="1130" y="1182">14</text>
+    <text class="message-label" x="660" y="1176">200 JSON { inserted, updated, deleted }</text>
+    <path class="message reply" d="M1110 1192 H210"/>
+  </g>
+
+  <g aria-label="Retrieve observations">
+    <text class="band-label" x="710" y="1285">Retrieve observations</text>
+
+    <circle class="number" cx="190" cy="1336" r="27"/><text class="number-label" x="190" y="1336">15</text>
+    <text class="message-label" x="580" y="1330">GET /obs/{tstype}/get?incobs&amp;time</text>
+    <path class="message" d="M210 1346 H640"/>
+    <circle class="number" cx="660" cy="1398" r="27"/><text class="number-label" x="660" y="1398">16</text>
+    <text class="message-label" x="895" y="1392">HandleGet</text>
+    <path class="message" d="M680 1408 H1110"/>
+    <circle class="number" cx="1130" cy="1460" r="27"/><text class="number-label" x="1130" y="1460">17</text>
+    <text class="message-label" x="1410" y="1454">Resolve matching series</text>
+    <path class="message" d="M1150 1470 H1580"/>
+    <circle class="number" cx="1600" cy="1522" r="27"/><text class="number-label" x="1600" y="1522">18</text>
+    <text class="message-label" x="2070" y="1516">Resolve matching series</text>
+    <path class="message" d="M1620 1532 H2520"/>
+    <circle class="number" cx="1130" cy="1584" r="27"/><text class="number-label" x="1130" y="1584">19</text>
+    <text class="message-label" x="2070" y="1578">Read observations for matching series headers</text>
+    <path class="message" d="M1150 1594 H2990"/>
+    <circle class="number" cx="3010" cy="1646" r="27"/><text class="number-label" x="3010" y="1646">20</text>
+    <text class="message-label" x="2070" y="1640">Dataset</text>
+    <path class="message reply" d="M2990 1656 H1150"/>
+    <circle class="number" cx="1130" cy="1708" r="27"/><text class="number-label" x="1130" y="1708">21</text>
+    <text class="message-label" x="1600" y="1702">Check read authorization</text>
+    <path class="message" d="M1150 1718 H2050"/>
+    <circle class="number" cx="1130" cy="1800" r="27"/><text class="number-label" x="1130" y="1800">22</text>
+    <text class="message-label" x="660" y="1794">200 JSON { dataset }</text>
+    <path class="message reply" d="M1110 1810 H210"/>
+  </g>
+
+  <g aria-label="Participants at end of sequence">
+    <rect class="actor" x="30" y="1880" width="320" height="100" rx="4"/>
+    <text class="actor-label" x="190" y="1932">API Client</text>
+    <rect class="actor" x="500" y="1880" width="320" height="100" rx="4"/>
+    <text class="actor-label" x="660" y="1916"><tspan x="660">Frost External</tspan><tspan x="660" dy="45">Router</tspan></text>
+    <rect class="actor" x="970" y="1880" width="320" height="100" rx="4"/>
+    <text class="actor-label" x="1130" y="1916"><tspan x="1130">Obs Route</tspan><tspan x="1130" dy="45">Handlers</tspan></text>
+    <rect class="actor" x="1440" y="1880" width="320" height="100" rx="4"/>
+    <text class="actor-label" x="1600" y="1916"><tspan x="1600">TimeSeries</tspan><tspan x="1600" dy="45">Implementation</tspan></text>
+    <rect class="actor" x="1910" y="1880" width="320" height="100" rx="4"/>
+    <text class="actor-label" x="2070" y="1916"><tspan x="2070">Restriction</tspan><tspan x="2070" dy="45">Layer</tspan></text>
+    <rect class="actor" x="2380" y="1880" width="320" height="100" rx="4"/>
+    <text class="actor-label" x="2540" y="1932">TS Registry</text>
+    <rect class="actor" x="2850" y="1880" width="320" height="100" rx="4"/>
+    <text class="actor-label" x="3010" y="1916"><tspan x="3010">Storage</tspan><tspan x="3010" dy="45">Backend</tspan></text>
+  </g>
+</svg>

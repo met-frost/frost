@@ -4,17 +4,17 @@
     "wrap": false,
     "actorMargin": 100,
     "messageMargin": 50,
-    "actorFontSize": 19,
-    "messageFontSize": 19,
-    "noteFontSize": 19
+    "actorFontSize": 36,
+    "messageFontSize": 36,
+    "noteFontSize": 36
   },
   "themeVariables": {
-    "fontSize": "19px",
+    "fontSize": "36px",
     "noteBkgColor": "#e9eef2",
     "noteBorderColor": "#7b8794",
     "noteTextColor": "#1f2933"
   },
-  "themeCSS": "text { font-size: 19px !important; } .actor { font-size: 19px !important; } .noteText { font-size: 19px !important; }"
+  "themeCSS": "text { font-size: 36px !important; } .actor { font-size: 36px !important; } .noteText { font-size: 36px !important; }"
 }}%%
 sequenceDiagram
   autonumber

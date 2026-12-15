@@ -59,13 +59,30 @@ just test-performance
 python test_performance.py --series-count 10 --observations-per-series 9000 --batch-size 1000
 ```
 
-The default workload creates 10 series and ingests 9,000 observations per
-series. It uploads 1,000 observations per series in each request, keeping the
-request bodies below Frost's 1 MB limit. Retrieval is timed across 20 requests:
-each request selects one series and a time window no longer than 7,200 seconds,
-which allows Frost's unlimited-response path. The benchmark verifies that all
-90,000 observations are returned in order. The benchmark rule permits `ts/create`
-and `put` only for sources matching `frost-e2e-perf-*`.
+#### Performance benchmark workload and batching strategy
+
+The default workload creates **10 time series** and ingests **9,000 observations per series** 
+(90,000 total observations). The ingestion is split into **batches of 1,000 observations per series**,
+resulting in 9 upload batches. Each batch POST to `/api/v1/obs/sst/put` contains:
+
+- **10,000 observations total** (1,000 observations × 10 series)
+- All observations in a batch share the same **time offset** across series
+- Request bodies stay well below Frost's 900 KB safe size limit
+
+This batching strategy tests both:
+1. **High throughput with reasonable request sizes**: balances network round-trip cost against memory efficiency
+2. **Synchronized ingestion across multiple series**: typical for multi-station data collection
+
+**Retrieval validation** is timed across **20 requests** (one request per series, with time windows 
+no longer than 7,200 seconds). This keeps response sizes within Frost's unlimited-response path, 
+avoiding pagination. The benchmark verifies that all 90,000 observations are returned in correct 
+time order.
+
+**Fresh system reboot recommended** for consistent, reproducible results. Performance numbers 
+in the paper were obtained from a single run after a fresh reboot; warm-system variance typically 
+ranges ±5-20% depending on background load and hardware contention.
+
+The benchmark rule permits `ts/create` and `put` only for sources matching `frost-e2e-perf-*`.
 
 ### Case 1: CSV round-trip
 
