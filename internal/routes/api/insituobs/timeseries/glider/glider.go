@@ -471,8 +471,6 @@ func (ts *Glider) OAGetTags() (map[string]openapi.Tag, error) {
 	return map[string]openapi.Tag{
 		fmt.Sprintf("obs/%s", ts.Type()): {
 			Rank: &rank,
-			Description: `<span style="background-color:#ffff99;font-weight:bold;font-size:150%">
-				((work in progress))</span>`,
 			DocLevel: openapi.DocLevelAdvancedOnly(),
 		},
 	}, nil
